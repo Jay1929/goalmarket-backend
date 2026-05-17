@@ -1,0 +1,68 @@
+<svg width="1440" height="900" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1440" height="900" fill="#123321"/>
+  <rect width="1440" height="900" fill="url(#bg)"/>
+
+  <nav>
+    <text x="402" y="83" fill="#E8E2C8" font-family="Menlo, Monaco, monospace" font-size="38" letter-spacing="8">Home</text>
+    <text x="562" y="83" fill="#E8E2C8" font-family="Menlo, Monaco, monospace" font-size="38" letter-spacing="8">Products</text>
+    <text x="798" y="83" fill="#E8E2C8" font-family="Menlo, Monaco, monospace" font-size="38" letter-spacing="8">Users</text>
+    <text x="970" y="83" fill="#E8E2C8" font-family="Menlo, Monaco, monospace" font-size="38" letter-spacing="8">Logout</text>
+  </nav>
+
+  <g opacity="0.12">
+    <rect x="102" y="152" width="1236" height="608" rx="18" stroke="#E8E2C8" stroke-width="3"/>
+    <line x1="102" y1="456" x2="1338" y2="456" stroke="#E8E2C8" stroke-width="3"/>
+    <circle cx="720" cy="456" r="116" stroke="#E8E2C8" stroke-width="3"/>
+  </g>
+
+  <text x="493" y="224" fill="#F7F7F0" font-family="Georgia, serif" font-size="34" font-weight="700">GOALMARKET PRODUCTS</text>
+  <text x="518" y="256" fill="#C8D6CB" font-family="Arial, sans-serif" font-size="15">Football and futsal shop product management</text>
+
+  <rect x="74" y="306" width="1292" height="54" fill="#F1F4EE"/>
+  <rect x="74" y="360" width="1292" height="1" fill="#D7DED2"/>
+  <text x="107" y="340" fill="#3F4B43" font-family="Arial, sans-serif" font-size="18" font-weight="700">T/r</text>
+  <text x="228" y="340" fill="#3F4B43" font-family="Arial, sans-serif" font-size="18" font-weight="700">Product Name</text>
+  <text x="486" y="340" fill="#3F4B43" font-family="Arial, sans-serif" font-size="18" font-weight="700">Category</text>
+  <text x="646" y="340" fill="#3F4B43" font-family="Arial, sans-serif" font-size="18" font-weight="700">Sizes</text>
+  <text x="821" y="340" fill="#3F4B43" font-family="Arial, sans-serif" font-size="18" font-weight="700">Product Price</text>
+  <text x="1044" y="340" fill="#3F4B43" font-family="Arial, sans-serif" font-size="18" font-weight="700">Product Left Count</text>
+  <text x="1270" y="340" fill="#3F4B43" font-family="Arial, sans-serif" font-size="18" font-weight="700">Status</text>
+
+  <rect x="74" y="393" width="1292" height="58" fill="#FBFCFA"/>
+  <text x="113" y="429" fill="#2E382F" font-family="Arial, sans-serif" font-size="17">1</text>
+  <text x="228" y="429" fill="#2E382F" font-family="Arial, sans-serif" font-size="17">Nike Mercurial Vapor</text>
+  <text x="486" y="429" fill="#2E382F" font-family="Arial, sans-serif" font-size="17">BOOTS</text>
+  <text x="646" y="429" fill="#58655B" font-family="Arial, sans-serif" font-size="16">250,255,260</text>
+  <text x="821" y="429" fill="#2E382F" font-family="Arial, sans-serif" font-size="17">129000</text>
+  <text x="1044" y="429" fill="#2E382F" font-family="Arial, sans-serif" font-size="17">10</text>
+  <rect x="1253" y="405" width="86" height="31" rx="4" fill="#E6F1DE" stroke="#AEC79C"/>
+  <text x="1265" y="426" fill="#315625" font-family="Arial, sans-serif" font-size="13" font-weight="700">PROCESS</text>
+
+  <rect x="74" y="452" width="1292" height="58" fill="#F7F9F5"/>
+  <text x="113" y="488" fill="#2E382F" font-family="Arial, sans-serif" font-size="17">2</text>
+  <text x="228" y="488" fill="#2E382F" font-family="Arial, sans-serif" font-size="17">Korea Home Jersey</text>
+  <text x="486" y="488" fill="#2E382F" font-family="Arial, sans-serif" font-size="17">JERSEYS</text>
+  <text x="646" y="488" fill="#58655B" font-family="Arial, sans-serif" font-size="16">S,M,L,XL</text>
+  <text x="821" y="488" fill="#2E382F" font-family="Arial, sans-serif" font-size="17">89000</text>
+  <text x="1044" y="488" fill="#2E382F" font-family="Arial, sans-serif" font-size="17">15</text>
+  <rect x="1253" y="464" width="86" height="31" rx="4" fill="#F2F2F0" stroke="#C9D1C4"/>
+  <text x="1275" y="485" fill="#58655B" font-family="Arial, sans-serif" font-size="13" font-weight="700">PAUSE</text>
+
+  <button>
+    <rect x="1206" y="572" width="160" height="48" rx="6" fill="#2E7D4F"/>
+    <text x="1236" y="603" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="18" font-weight="700">New Product</text>
+  </button>
+
+  <rect x="74" y="664" width="1292" height="122" rx="8" fill="#102C1D" stroke="#355E43"/>
+  <text x="106" y="704" fill="#E8E2C8" font-family="Arial, sans-serif" font-size="18" font-weight="700">Simple CSS direction</text>
+  <text x="106" y="738" fill="#C8D6CB" font-family="Arial, sans-serif" font-size="16">Same Burak structure, but with GoalMarket colors, cleaner spacing, and a football-pitch background feeling.</text>
+  <text x="106" y="768" fill="#C8D6CB" font-family="Arial, sans-serif" font-size="16">This should look like a realistic manual student redesign instead of a completely new generated dashboard.</text>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1440" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0D2B1D"/>
+      <stop offset="0.48" stop-color="#244633"/>
+      <stop offset="1" stop-color="#6B602D"/>
+    </linearGradient>
+  </defs>
+</svg>

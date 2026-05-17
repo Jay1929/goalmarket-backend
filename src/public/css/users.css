@@ -1,0 +1,117 @@
+.users-container {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, #0d2b1d 0%, #244633 48%, #6b602d 100%);
+}
+
+.users-container a {
+  text-decoration: none;
+}
+
+.users-container .navigation-menu {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  padding-top: 28px;
+}
+
+.users-container .navigation-menu .nav {
+  gap: 18px;
+}
+
+.users-container .nav-item a {
+  padding: 8px 18px;
+  border-radius: 6px;
+  color: #e8e2c8;
+  font-family: Menlo, Monaco, monospace;
+  font-size: 28px;
+  letter-spacing: 3px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.users-container .nav-item a:hover,
+.users-container .nav-item a.active {
+  color: #ffffff;
+  background: rgba(232, 226, 200, 0.12);
+}
+
+.users-container .users-frame {
+  position: relative;
+  padding-bottom: 80px;
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.users-container .users-frame .board {
+  position: relative;
+  margin-top: 90px;
+  width: min(90%, 1180px);
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.users-container .board .user-table {
+  position: relative;
+  width: 88%;
+  height: auto;
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.users-container .header-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 34px;
+  color: #f7f7f0;
+}
+
+.users-container table {
+  overflow: hidden;
+  border-radius: 4px;
+  background: #fbfcfa;
+}
+
+.users-container .thead-light th {
+  border-color: #d9e0d5;
+  background: #f1f4ee;
+  color: #3f4b43;
+  font-family: Arial, sans-serif;
+}
+
+.users-container table td,
+.users-container table th {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.users-container tbody {
+  background: #fbfcfa !important;
+}
+
+.users-container tbody:nth-of-type(even) {
+  background: #f7f9f5 !important;
+}
+
+.users-container .spec-select {
+  position: relative;
+  padding: 0 8px;
+  height: 32px;
+  background: #ffffff;
+  border: 1px solid #aec79c;
+  border-radius: 4px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  color: #315625;
+}

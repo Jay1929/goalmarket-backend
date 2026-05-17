@@ -1,0 +1,42 @@
+<svg width="1440" height="900" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1440" height="900" fill="#102A1C"/>
+  <rect width="1440" height="900" fill="url(#bg)"/>
+
+  <text x="402" y="83" fill="#E8E2C8" font-family="Menlo, Monaco, monospace" font-size="38" letter-spacing="8">Home</text>
+  <text x="562" y="83" fill="#E8E2C8" font-family="Menlo, Monaco, monospace" font-size="38" letter-spacing="8">Products</text>
+  <text x="798" y="83" fill="#E8E2C8" font-family="Menlo, Monaco, monospace" font-size="38" letter-spacing="8">Users</text>
+  <text x="970" y="83" fill="#E8E2C8" font-family="Menlo, Monaco, monospace" font-size="38" letter-spacing="8">Logout</text>
+
+  <g opacity="0.14">
+    <rect x="120" y="148" width="1200" height="640" rx="22" stroke="#E8E2C8" stroke-width="3"/>
+    <line x1="720" y1="148" x2="720" y2="788" stroke="#E8E2C8" stroke-width="3"/>
+    <circle cx="720" cy="468" r="118" stroke="#E8E2C8" stroke-width="3"/>
+    <rect x="120" y="310" width="160" height="316" stroke="#E8E2C8" stroke-width="3"/>
+    <rect x="1160" y="310" width="160" height="316" stroke="#E8E2C8" stroke-width="3"/>
+  </g>
+
+  <circle cx="720" cy="405" r="116" fill="#0F281B" stroke="#345D42" stroke-width="2"/>
+  <circle cx="720" cy="405" r="82" fill="#153623" stroke="#4F7A59" stroke-width="2"/>
+  <path d="M720 289L751 367H835L766 416L793 496L720 448L647 496L674 416L605 367H689L720 289Z" fill="#E8E2C8" opacity="0.92"/>
+  <path d="M605 367H835M647 496L751 367M793 496L689 367" stroke="#173C27" stroke-width="4" opacity="0.55"/>
+
+  <text x="466" y="585" fill="#F7F7F0" font-family="Georgia, serif" font-size="48" font-weight="700">GOALMARKET ADMIN</text>
+  <text x="495" y="630" fill="#D7E0D5" font-family="Arial, sans-serif" font-size="20">Football and futsal shop management</text>
+
+  <rect x="453" y="678" width="166" height="46" rx="6" fill="#2E7D4F"/>
+  <text x="489" y="707" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="17" font-weight="700">Products</text>
+  <rect x="637" y="678" width="166" height="46" rx="6" fill="#E8E2C8"/>
+  <text x="689" y="707" fill="#193823" font-family="Arial, sans-serif" font-size="17" font-weight="700">Users</text>
+  <rect x="821" y="678" width="166" height="46" rx="6" fill="#143B27" stroke="#4F7A59"/>
+  <text x="870" y="707" fill="#E8E2C8" font-family="Arial, sans-serif" font-size="17" font-weight="700">Logout</text>
+
+  <text x="531" y="794" fill="#AEBEAE" font-family="Arial, sans-serif" font-size="15">Simple home page: same navigation, football pitch mood, no complex dashboard.</text>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1440" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0A1F15"/>
+      <stop offset="0.52" stop-color="#1F4B31"/>
+      <stop offset="1" stop-color="#6B602D"/>
+    </linearGradient>
+  </defs>
+</svg>
