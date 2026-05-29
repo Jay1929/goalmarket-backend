@@ -10,7 +10,7 @@ $(function () {
             memberStatus: memberStatus
         }).then(response => {
             console.log("response:", response);
-            const result = respone.data;
+            const result = response.data;
             console.log("result:", result);
 
             if(result.data) {
