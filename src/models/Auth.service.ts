@@ -3,6 +3,12 @@ import { AUTH_TIMER } from "../libs/config";
 import { Member } from "../libs/types/member";
 import jwt from "jsonwebtoken";
 
+export interface AuthTokenPayload {
+  _id: string;
+  memberType: string;
+  memberStatus: string;
+  memberNick: string;
+}
 
 class AuthService {
   private readonly secretToken; 
@@ -13,8 +19,14 @@ class AuthService {
   public async createToken(payload: Member) {
     return new Promise((resolve, reject) => {
       const duration  = `${AUTH_TIMER}h`;
+      const tokenPayload: AuthTokenPayload = {
+        _id: String(payload._id),
+        memberType: payload.memberType,
+        memberStatus: payload.memberStatus,
+        memberNick: payload.memberNick,
+      };
       jwt.sign(
-        payload, 
+        tokenPayload, 
         process.env.SECRET_TOKEN as string, 
         {
           expiresIn: duration
@@ -28,11 +40,11 @@ class AuthService {
     });
   }
 
-  public async checkAuth(token: string): Promise<Member> {
-    const result: Member = (await jwt.verify(
+  public async checkAuth(token: string): Promise<AuthTokenPayload> {
+    const result = (await jwt.verify(
       token, 
       this.secretToken 
-    )) as Member;
+    )) as AuthTokenPayload;
     console.log(`--- [AUTH] memberNick: ${result.memberNick} ---`);
     return result;
   }

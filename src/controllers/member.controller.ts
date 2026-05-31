@@ -1,4 +1,4 @@
-import { NextFunction, Request, Response } from "express";
+import { CookieOptions, NextFunction, Request, Response } from "express";
 import {T} from "../libs/types/common";
 import MemberService from "../models/Member.service";
 import { ExtendedRequest, LoginInput, Member, MemberInput, MemberUpdateInput } from "../libs/types/member";
@@ -8,6 +8,17 @@ import { AUTH_TIMER } from "../libs/config";
 
 const memberService = new MemberService();
 const authService = new AuthService();
+const isProduction = process.env.NODE_ENV === "production";
+const accessTokenCookieOptions: CookieOptions = {
+  maxAge: AUTH_TIMER * 3600 * 1000,
+  httpOnly: true,
+  sameSite: "lax",
+  secure: isProduction,
+};
+const clearAccessTokenCookieOptions: CookieOptions = {
+  ...accessTokenCookieOptions,
+  maxAge: 0,
+};
 
 const memberController: T = {};
 
@@ -33,8 +44,7 @@ memberController.signup = async (req: Request, res: Response) => {
           token = await authService.createToken(result);
         
         res.cookie("accessToken", token, {
-          maxAge: AUTH_TIMER*3600*1000, 
-          httpOnly: false
+          ...accessTokenCookieOptions,
         }); 
         
         res.status(HttpCode.CREATED).json({member: result, accessToken: token});
@@ -53,8 +63,7 @@ memberController.login = async (req: Request, res: Response) => {
           token = await authService.createToken(result);
           
         res.cookie("accessToken", token, {
-          maxAge: AUTH_TIMER*3600*1000, 
-          httpOnly: false
+          ...accessTokenCookieOptions,
         }); 
         
         res.status(HttpCode.OK).json({member: result, accessToken: token});
@@ -68,7 +77,7 @@ memberController.login = async (req: Request, res: Response) => {
 memberController.logout = (req: ExtendedRequest, res: Response) => {
   try {
     console.log("logout");
-    res.cookie("accessToken", null, {maxAge: 0, httpOnly: true});
+    res.cookie("accessToken", null, clearAccessTokenCookieOptions);
     res.status(HttpCode.OK).json({ logout: true });
   } catch (err) {
     console.log('Error, login:', err);
@@ -126,7 +135,10 @@ memberController.verifyAuth = async (
 ) => {
   try {
     const token = req.cookies["accessToken"];
-    if (token) req.member = await authService.checkAuth(token);
+    if (token) {
+      const authPayload = await authService.checkAuth(token);
+      req.member = await memberService.getActiveMemberById(authPayload._id);
+    }
     if(!req.member) 
       throw new Errors(HttpCode.UNAUTHORIZED, Message.NOT_AUTHENTICATED);
     
@@ -145,7 +157,10 @@ memberController.retrieveAuth = async (
 ) => {
   try {
     const token = req.cookies["accessToken"];
-    if (token) req.member = await authService.checkAuth(token);
+    if (token) {
+      const authPayload = await authService.checkAuth(token);
+      req.member = await memberService.getActiveMemberById(authPayload._id);
+    }
      next(); 
   } catch (err) {
       console.log('Error, verifyAuth:', err);

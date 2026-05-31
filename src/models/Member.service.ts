@@ -3,13 +3,25 @@ import {  MemberInput, Member, LoginInput, MemberUpdateInput } from "../libs/typ
 import Errors, { HttpCode, Message } from "../libs/Error";
 import { MemberStatus, MemberType } from "../libs/enums/member.enum";
 import * as bcrypt from "bcryptjs";
-import { exec } from "child_process";
 import { shapeIntoMongooseObjectId } from "../libs/config";
 
 class MemberService {
     private readonly memberModel;
     constructor() {
         this.memberModel = MemberModel;
+    }
+
+    private pickAllowedFields<T extends object>(
+      input: T,
+      allowedFields: string[]
+    ): Partial<T> {
+      const output: Partial<T> = {};
+      allowedFields.forEach((field) => {
+        if (Object.prototype.hasOwnProperty.call(input, field)) {
+          (output as any)[field] = (input as any)[field];
+        }
+      });
+      return output;
     }
 
 /** SPA */
@@ -39,7 +51,6 @@ class MemberService {
         } 
     }
     public async login(input: LoginInput): Promise<Member> {
-      //TODO : Consider member status later
       const member = await this.memberModel
         .findOne(
           {memberNick: input.memberNick, memberStatus: { $ne: MemberStatus.DELETE} },        
@@ -62,6 +73,20 @@ class MemberService {
       return await this.memberModel.findById(member._id).lean().exec()
     }
 
+    public async getActiveMemberById(memberId: any): Promise<Member> {
+      const shapedMemberId = shapeIntoMongooseObjectId(memberId);
+      const result = await this.memberModel
+        .findOne({
+          _id: shapedMemberId,
+          memberStatus: MemberStatus.ACTIVE,
+        })
+        .lean()
+        .exec();
+      if(!result) throw new Errors(HttpCode.UNAUTHORIZED, Message.NOT_AUTHENTICATED);
+
+      return result;
+    }
+
     public async getMemberDetail(member: Member): Promise<Member> {
       const memberId = shapeIntoMongooseObjectId(member._id);
       const result = await this.memberModel.
@@ -77,8 +102,22 @@ class MemberService {
       input: MemberUpdateInput
     ): Promise<Member> {
       const memberId = shapeIntoMongooseObjectId(member._id);
+      const allowedInput = this.pickAllowedFields(input, [
+        "memberNick",
+        "memberPhone",
+        "memberAdress",
+        "memberDesc",
+        "memberImage",
+      ]);
+      if (!Object.keys(allowedInput).length) {
+        throw new Errors(HttpCode.BAD_REQUEST, Message.UPDATE_FAILED);
+      }
       const result = await this.memberModel
-        .findOneAndUpdate({_id: memberId}, input, {new: true})
+        .findOneAndUpdate(
+          {_id: memberId, memberStatus: MemberStatus.ACTIVE},
+          allowedInput,
+          {new: true, runValidators: true}
+        )
         .exec();
         if(!result) throw new Errors(HttpCode.NOT_MODIFIED, Message.UPDATE_FAILED);
 
@@ -138,7 +177,11 @@ class MemberService {
     public async processLogin(input: LoginInput): Promise<Member> {
       const member = await this.memberModel
         .findOne(
-          {memberNick: input.memberNick, }, 
+          {
+            memberNick: input.memberNick,
+            memberType: MemberType.SHOP,
+            memberStatus: MemberStatus.ACTIVE,
+          }, 
           {memberNick: 1, memberPassword: 1 }
         )
         .exec();
@@ -164,10 +207,18 @@ class MemberService {
        return result;  
     }
 
-    public async updateChosenUser(input: MemberUpdateInput): Promise<Member[]> {
-      input._id = shapeIntoMongooseObjectId(input._id) 
+    public async updateChosenUser(input: MemberUpdateInput): Promise<Member> {
+      const memberId = shapeIntoMongooseObjectId(input._id);
+      const allowedInput = this.pickAllowedFields(input, ["memberStatus"]);
+      if (!Object.keys(allowedInput).length) {
+        throw new Errors(HttpCode.BAD_REQUEST, Message.UPDATE_FAILED);
+      }
       const result = await this.memberModel
-         .findByIdAndUpdate({_id: input._id }, input, {new: true})
+         .findOneAndUpdate(
+          {_id: memberId, memberType: MemberType.USER},
+          allowedInput,
+          {new: true, runValidators: true}
+        )
          .exec();
        if (!result) throw new Errors(HttpCode.NOT_MODIFIED, Message.UPDATE_FAILED);
        
